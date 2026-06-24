@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Access Business & Professional Online Community | The Cobra Club</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .container-fluid {
+            max-width: 100%;
+            padding: 0 24px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+        .text-left {
+            text-align: left;
+        }
+        .text-white {
+            color: #ffffff;
+        }
+        .text-black {
+            color: #0f172a;
+        }
+        .bg-white {
+            background: #ffffff;
+        }
+        .bg-light {
+            background: #f8fafc;
+        }
+        .bg-warm {
+            background: #fbf8f5;
+        }
+
+        .sr-padding-full {
+            padding: 4rem 0;
+        }
+        .sr-padding-half {
+            padding: 2.5rem 0;
+        }
+        .sr-spacer-bottom-25 {
+            margin-bottom: 1.5rem;
+        }
+        .sr-spacer-bottom-50 {
+            margin-bottom: 2.5rem;
+        }
+        .sr-spacer-top-25 {
+            margin-top: 1.5rem;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background: #0c63ff;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(12, 99, 255, 0.3);
+        }
+
+        .hs-button {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            background: #0c63ff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .hs-button:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(12, 99, 255, 0.3);
+        }
+
+        /* ===== HEADER ===== */
+        .header__container {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+        }
+        .header__top {
+            background: #0069FF;
+            padding: 0.4rem 0;
+            display: none;
+        }
+        .header__bottom {
+            padding: 0.8rem 0;
+        }
+        .header__wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .header__logo img {
+            max-height: 50px;
+            width: auto;
+        }
+        .header__menu {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            list-style: none;
+        }
+        .header__menu a {
+            text-decoration: none;
+            color: #87909e;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .header__menu a:hover,
+        .header__menu a.active {
+            color: #0C63FF;
+        }
+        .header__menu .btn {
+            padding: 0.4rem 1.2rem;
+            font-size: 14px;
+        }
+        .sr-social {
+            display: flex;
+            gap: 0.6rem;
+            list-style: none;
+            align-items: center;
+        }
+        .sr-social li a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: #ffffff;
+            border-radius: 50%;
+            color: #0c63ff;
+            transition: 0.2s;
+        }
+        .sr-social li a:hover {
+            background: #e2e8f0;
+        }
+        .sr-social li a svg {
+            width: 16px;
+            height: 16px;
+            fill: #0c63ff;
+        }
+        .header__menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .header__menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 1rem 0;
+                gap: 1rem;
+            }
+            .header__menu.open {
+                display: flex;
+            }
+            .header__menu-toggle {
+                display: block;
+            }
+            .header__top {
+                display: none;
+            }
+            .sr-social {
+                display: none;
+            }
+        }
+
+        /* ===== IFRAME SECTION ===== */
+        .iframe-section {
+            padding: 2rem 0;
+        }
+        .iframe-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding-bottom: 56.25%;
+            /* 16:9 aspect ratio */
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        .iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ===== TWO COLUMN SECTION ===== */
+        .two-col-section {
+            padding: 4rem 0;
+        }
+        .two-col-section .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .two-col-section .col-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            margin: 0 auto;
+        }
+        .two-col-section .col-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .two-col-section .col-text h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0c63ff;
+            margin-bottom: 1rem;
+        }
+        .two-col-section .col-text p {
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+        .two-col-section .col-text .hs-button {
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-col-section .row {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .two-col-section .col-image img {
+                max-width: 100%;
+            }
+        }
+
+        /* ===== APP DOWNLOAD SECTION ===== */
+        .app-download-section {
+            padding: 2rem 0 4rem;
+        }
+        .app-download-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .app-download-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            color: #0c63ff;
+            margin-bottom: 0.5rem;
+        }
+        .app-download-section p {
+            text-align: center;
+            color: #475569;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .app-buttons a {
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .app-buttons a:hover {
+            transform: scale(1.04);
+        }
+        .app-buttons img {
+            height: 60px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .app-buttons img {
+                height: 50px;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        .sr-footer {
+            background: linear-gradient(to bottom right, #0c63ff, #1897ff);
+            color: #fff;
+            padding: 3rem 0 1.5rem;
+        }
+        .sr-footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        .sr-footer a:hover {
+            color: #fff;
+        }
+        .footer-logo img {
+            max-height: 60px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+        .footer-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .footer-copyright small {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+        }
+        .footer-copyright a {
+            color: #ff6a00;
+        }
+        .social {
+            display: flex;
+            gap: 0.8rem;
+            list-style: none;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        .social li a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 50%;
+            color: #0069FF;
+            transition: 0.2s;
+        }
+        .social li a:hover {
+            transform: scale(1.05);
+            background: #e2e8f0;
+        }
+        .social li a svg {
+            width: 18px;
+            height: 18px;
+            fill: #0069FF;
+        }
+        .button__container {
+            display: inline-block;
+            background: #fff;
+            color: #0f172a;
+            padding: 0.6rem 1rem;
+            border-radius: 50%;
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: 0.2s;
+            z-index: 999;
+        }
+        .button__container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .footer-row {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social {
+                justify-content: center;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .pl-3 {
+            padding-left: 1rem;
+        }
+        .mb-0 {
+            margin-bottom: 0;
+        }
+        .mt-4 {
+            margin-top: 1.5rem;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .sr-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+        }
+        .sr-border {
+            border: 1px solid #e2e8f0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header__container">
+        <!-- Top Bar -->
+        <div class="header__top">
+            <div class="container">
+                <div class="header__wrapper">
+                    <nav class="header__menu" style="gap:1.5rem;">
+                        <a href="#" style="color:#fff;">Join our Free Circle Business Community</a>
+                    </nav>
+                    <ul class="sr-social">
+                        <li><a href="#"><svg viewBox="0 0 264 512"><path d="M76.7 512V283H0v-91h76.7v-71.7C76.7 42.4 124.3 0 193.8 0c33.3 0 61.9 2.5 70.2 3.6V85h-48.2c-37.8 0-45.1 18-45.1 44.3V192H256l-11.7 91h-73.6v229"/></svg></a></li>
+                        <li><a href="#"><svg viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="header__bottom">
+            <div class="container">
+                <div class="header__wrapper">
+                    <div class="header__logo">
+                        <a href="#"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100'%3E%3Crect width='400' height='100' fill='%230063ff'/%3E%3Ctext x='20' y='60' font-family='Arial' font-size='28' fill='white' font-weight='bold'%3EThe Cobra Club%3C/text%3E%3C/svg%3E" alt="The Cobra Club"></a>
+                    </div>
+                    <nav class="header__menu" id="mainNav">
+                        <a href="./The cobra club_home page.html">Home</a>
+                        <a href="./contact page.html">Contact</a>
+                        <a href="./access community page.html" class="active">Access Community</a>
+                        <a href="./blog page.html">Blog</a>
+                        <a href="#" class="btn btn-primary" style="padding:0.4rem 1.2rem;font-size:14px;">Join Free</a>
+                    </nav>
+                    <button class="header__menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">
+                        <svg width="26" height="16" viewBox="0 0 26 16"><rect y="14" width="26" height="2" fill="#30343B"/><rect y="7" width="26" height="2" fill="#30343B"/><rect width="26" height="2" fill="#30343B"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+
+        <!-- ===== IFRAME SECTION ===== -->
+        <section class="iframe-section">
+            <div class="container">
+                <div class="iframe-wrapper">
+                    <iframe src="https://the-cobra-club-community.circle.so/c/iframe=true" title="The Cobra Club Circle Community" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TWO COLUMN SECTION ===== -->
+        <section class="two-col-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 400'%3E%3Crect width='500' height='400' fill='%23e2e8f0' rx='16'/%3E%3Crect x='50' y='50' width='400' height='250' rx='12' fill='%23cbd5e1'/%3E%3Ccircle cx='150' cy='370' r='20' fill='%230c63ff'/%3E%3Crect x='190' y='360' width='150' height='20' rx='10' fill='%23475569'/%3E%3Crect x='190' y='385' width='100' height='12' rx='6' fill='%2394a3b8'/%3E%3C/svg%3E" alt="Mobile Access to Cobra Club Community">
+                    </div>
+                    <div class="col-text">
+                        <h1>Mobile Access to Cobra Club Community</h1>
+                        <h2>Explore on the Go</h2>
+                        <p>Navigating our vibrant Cobra Club Community has never been easier. Get the full experience directly through your mobile device—connect, learn, and grow with fellow members anytime, anywhere.</p>
+                        <p><strong>Access with One Tap</strong></p>
+                        <p>Don't miss out on the opportunity to network, attend events, and access resources seamlessly. Click below to visit our community on your mobile browser for an optimised experience.</p>
+                        <a href="https://the-cobra-club-community.circle.so/home" target="_blank" class="hs-button">👉 Visit The Cobra Club Community</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== APP DOWNLOAD SECTION ===== -->
+        <section class="app-download-section">
+            <div class="container">
+                <h3>Get the App for Enhanced Experience</h3>
+                <h4>📲 Download Now for a Better Networking Experience</h4>
+                <p>For even easier access and a tailored mobile experience, download our community app. Stay notified, engage in discussions, and never miss an update from the Cobra Club.</p>
+                <div class="app-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=so.circle.circle" target="_blank">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 76'%3E%3Crect width='250' height='76' rx='8' fill='%230c63ff'/%3E%3Ctext x='30' y='40' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3EGoogle Play%3C/text%3E%3C/svg%3E" alt="Get it on Google Play">
+                    </a>
+                    <a href="https://apps.apple.com/us/app/circle-communities/id1509651625" target="_blank">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 76'%3E%3Crect width='250' height='76' rx='8' fill='%23000000'/%3E%3Ctext x='30' y='40' font-family='Arial' font-size='16' fill='white' font-weight='bold'%3EApp Store%3C/text%3E%3C/svg%3E" alt="Download on the App Store">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="sr-footer">
+        <div class="container">
+            <div class="footer-logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80'%3E%3Crect width='400' height='80' fill='none'/%3E%3Ctext x='0' y='50' font-family='Arial' font-size='32' fill='white' font-weight='bold'%3EThe Cobra Club%3C/text%3E%3C/svg%3E" alt="The Cobra Club">
+            </div>
+            <div class="footer-row">
+                <div class="footer-copyright">
+                    <small>
+                        <p><strong style="font-size:1.1rem;">Company Details</strong></p>
+                        <p>Operation Baseline Ltd T/A The Cobra Club</p>
+                        <p>Registered Address: 26 Parsons Way, SN4 8DA</p>
+                        <p>Registered in England No: 12482733</p>
+                        <p>Site Design and SEO By <strong><a href="#">Operation Baseline</a></strong></p>
+                        <p>Social Media / Marketing By <strong><a href="#">Strogan Marketing</a></strong></p>
+                        <p style="margin-top:0.5rem;">
+                            <a href="#">Terms of Website Use</a> &nbsp;|&nbsp;
+                            <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </p>
+                        <p>
+                            <a href="#">Code of Conduct</a> &nbsp;|&nbsp;
+                            <a href="#">Acceptable Use Policy</a> &nbsp;|&nbsp;
+                            <a href="#">Cookie Policy</a>
+                        </p>
+                        <p style="margin-top:0.5rem;">©2026 The Cobra Club, Inc. All rights reserved.</p>
+                    </small>
+                </div>
+                <div>
+                    <ul class="social">
+                        <li><a href="#"><svg viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a></li>
+                        <li><a href="#"><svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a></li>
+                        <li><a href="#"><svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8z"/></svg></a></li>
+                        <li><a href="#"><svg viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <a href="#" class="button__container">
+            <svg viewBox="0 0 448 512" width="18" fill="currentColor"><path d="M240.971 130.524l194.343 194.343c9.373 9.373 9.373 24.569 0 33.941l-22.667 22.667c-9.357 9.357-24.522 9.375-33.901.04L224 227.495 69.255 381.516c-9.379 9.335-24.544 9.317-33.901-.04l-22.667-22.667c-9.373-9.373-9.373-24.569 0-33.941L207.03 130.525c9.372-9.373 24.568-9.373 33.941-.001z"/></svg>
+        </a>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // ===== MOBILE NAV TOGGLE =====
+        document.querySelector('.header__menu-toggle')?.addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('open');
+        });
+    </script>
+
+</body>
+</html>
